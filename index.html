@@ -95,7 +95,9 @@ nav.scrolled{background:rgba(5,7,15,.78);backdrop-filter:blur(14px);border-botto
 
 /* banner */
 .banner{margin-top:30px;border-radius:24px;overflow:hidden;position:relative;min-height:230px;display:grid;place-items:center;text-align:center;border:1px solid var(--line);background:linear-gradient(110deg,#1b0f2e 0%,#0f2236 50%,#0b3b3a 100%)}
-.banner .charts{position:absolute;inset:0;width:100%;height:100%;opacity:.42;filter:blur(1px)}
+.banner .charts{position:absolute;inset:0;width:100%;height:100%;opacity:.55;filter:blur(.6px)}
+.live-tag{position:absolute;top:14px;right:18px;z-index:2;font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.15em;color:#fca5a5;display:flex;align-items:center;gap:7px;padding:3px 10px;border-radius:999px;background:rgba(5,7,15,.55);border:1px solid rgba(248,113,113,.35)}
+.live-tag i{width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444;animation:pulse 1.2s infinite}
 .banner::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(5,7,15,.55) 0%,transparent 65%)}
 .banner .bt{z-index:1}
 .banner .bt{position:relative}
@@ -272,7 +274,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
 <div class="wrap">
   <div class="banner reveal">
-<svg class="charts" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="bb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6366f1" stop-opacity=".3"/></linearGradient><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".55"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs><line x1="20" y1="50" x2="1180" y2="50" stroke="#94a3b8" stroke-opacity=".12" stroke-dasharray="3 6"/><line x1="20" y1="100" x2="1180" y2="100" stroke="#94a3b8" stroke-opacity=".12" stroke-dasharray="3 6"/><line x1="20" y1="150" x2="1180" y2="150" stroke="#94a3b8" stroke-opacity=".12" stroke-dasharray="3 6"/><line x1="20" y1="200" x2="1180" y2="200" stroke="#94a3b8" stroke-opacity=".12" stroke-dasharray="3 6"/><text x="34" y="30" fill="#c4b5fd" font-family="monospace" font-size="12">Monthly Revenue</text><rect x="34" y="145" width="15" height="60" rx="3" fill="url(#bb)"><animate attributeName="height" from="0" to="60" dur="1.4s" begin="0.0s" fill="freeze"/><animate attributeName="y" from="205" to="145" dur="1.4s" begin="0.0s" fill="freeze"/></rect><rect x="58" y="120" width="15" height="85" rx="3" fill="url(#bb)"><animate attributeName="height" from="0" to="85" dur="1.4s" begin="0.06s" fill="freeze"/><animate attributeName="y" from="205" to="120" dur="1.4s" begin="0.06s" fill="freeze"/></rect><rect x="82" y="135" width="15" height="70" rx="3" fill="url(#bb)"><animate attributeName="height" from="0" to="70" dur="1.4s" begin="0.12s" fill="freeze"/><animate attributeName="y" from="205" to="135" dur="1.4s" begin="0.12s" fill="freeze"/></rect><rect x="106" y="95" width="15" height="110" rx="3" fill="url(#bb)"><animate attributeName="height" from="0" to="110" dur="1.4s" begin="0.18s" fill="freeze"/><animate attributeName="y" from="205" to="95" dur="1.4s" begin="0.18s" fill="freeze"/></rect><rect x="130" y="110" width="15" height="95" rx="3" fill="url(#bb)"><animate attributeName="height" from="0" to="95" dur="1.4s" begin="0.24s" fill="freeze"/><animate attributeName="y" from="205" to="110" dur="1.4s" begin="0.24s" fill="freeze"/></rect><rect x="154" y="75" width="15" height="130" rx="3" fill="url(#bb)"><animate attributeName="height" from="0" to="130" dur="1.4s" begin="0.3s" fill="freeze"/><animate attributeName="y" from="205" to="75" dur="1.4s" begin="0.3s" fill="freeze"/></rect><rect x="178" y="85" width="15" height="120" rx="3" fill="url(#bb)"><animate attributeName="height" from="0" to="120" dur="1.4s" begin="0.36s" fill="freeze"/><animate attributeName="y" from="205" to="85" dur="1.4s" begin="0.36s" fill="freeze"/></rect><rect x="202" y="55" width="15" height="150" rx="3" fill="url(#bb)"><animate attributeName="height" from="0" to="150" dur="1.4s" begin="0.42s" fill="freeze"/><animate attributeName="y" from="205" to="55" dur="1.4s" begin="0.42s" fill="freeze"/></rect><rect x="226" y="65" width="15" height="140" rx="3" fill="url(#bb)"><animate attributeName="height" from="0" to="140" dur="1.4s" begin="0.48s" fill="freeze"/><animate attributeName="y" from="205" to="65" dur="1.4s" begin="0.48s" fill="freeze"/></rect><rect x="250" y="40" width="15" height="165" rx="3" fill="url(#bb)"><animate attributeName="height" from="0" to="165" dur="1.4s" begin="0.54s" fill="freeze"/><animate attributeName="y" from="205" to="40" dur="1.4s" begin="0.54s" fill="freeze"/></rect><rect x="274" y="50" width="15" height="155" rx="3" fill="url(#bb)"><animate attributeName="height" from="0" to="155" dur="1.4s" begin="0.6s" fill="freeze"/><animate attributeName="y" from="205" to="50" dur="1.4s" begin="0.6s" fill="freeze"/></rect><rect x="298" y="25" width="15" height="180" rx="3" fill="url(#bb)"><animate attributeName="height" from="0" to="180" dur="1.4s" begin="0.6599999999999999s" fill="freeze"/><animate attributeName="y" from="205" to="25" dur="1.4s" begin="0.6599999999999999s" fill="freeze"/></rect><line x1="30" y1="205" x2="325" y2="205" stroke="#94a3b8" stroke-opacity=".4"/><text x="360" y="30" fill="#67e8f9" font-family="monospace" font-size="12">Sales Trend · YoY</text><polygon points="360,205 360,170 400,150 440,158 480,120 520,132 560,96 600,108 640,78 680,90 720,60 760,70 800,46 800,205" fill="url(#ar)"/><polyline points="360,170 400,150 440,158 480,120 520,132 560,96 600,108 640,78 680,90 720,60 760,70 800,46" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linejoin="round" stroke-dasharray="900" stroke-dashoffset="900"><animate attributeName="stroke-dashoffset" from="900" to="0" dur="2.2s" fill="freeze"/></polyline><polyline points="360,205 400,185 440,193 480,155 520,167 560,131 600,143 640,113 680,125 720,95 760,105 800,81" fill="none" stroke="#34d399" stroke-width="2" stroke-opacity=".7" stroke-dasharray="6 5"/><circle cx="360" cy="170" r="3.5" fill="#0b1220" stroke="#22d3ee" stroke-width="2"/><circle cx="400" cy="150" r="3.5" fill="#0b1220" stroke="#22d3ee" stroke-width="2"/><circle cx="440" cy="158" r="3.5" fill="#0b1220" stroke="#22d3ee" stroke-width="2"/><circle cx="480" cy="120" r="3.5" fill="#0b1220" stroke="#22d3ee" stroke-width="2"/><circle cx="520" cy="132" r="3.5" fill="#0b1220" stroke="#22d3ee" stroke-width="2"/><circle cx="560" cy="96" r="3.5" fill="#0b1220" stroke="#22d3ee" stroke-width="2"/><circle cx="600" cy="108" r="3.5" fill="#0b1220" stroke="#22d3ee" stroke-width="2"/><circle cx="640" cy="78" r="3.5" fill="#0b1220" stroke="#22d3ee" stroke-width="2"/><circle cx="680" cy="90" r="3.5" fill="#0b1220" stroke="#22d3ee" stroke-width="2"/><circle cx="720" cy="60" r="3.5" fill="#0b1220" stroke="#22d3ee" stroke-width="2"/><circle cx="760" cy="70" r="3.5" fill="#0b1220" stroke="#22d3ee" stroke-width="2"/><circle cx="800" cy="46" r="3.5" fill="#0b1220" stroke="#22d3ee" stroke-width="2"/><text x="842" y="30" fill="#fcd34d" font-family="monospace" font-size="12">Category Share</text><circle cx="900" cy="118" r="58" fill="none" stroke="#a855f7" stroke-width="20" stroke-dasharray="161.0 364.4" stroke-dashoffset="0.0" transform="rotate(-90 900 118)"/><circle cx="900" cy="118" r="58" fill="none" stroke="#22d3ee" stroke-width="20" stroke-dasharray="106.3 364.4" stroke-dashoffset="-164.0" transform="rotate(-90 900 118)"/><circle cx="900" cy="118" r="58" fill="none" stroke="#f59e0b" stroke-width="20" stroke-dasharray="88.1 364.4" stroke-dashoffset="-273.3" transform="rotate(-90 900 118)"/><text x="900" y="123" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="13">KPI</text><text x="1000" y="30" fill="#86efac" font-family="monospace" font-size="12">Top Regions</text><rect x="1000" y="48" width="150" height="12" rx="3" fill="#34d399" fill-opacity="0.85"><animate attributeName="width" from="0" to="150" dur="1.2s" begin="0.3s" fill="freeze"/></rect><rect x="1000" y="70" width="120" height="12" rx="3" fill="#34d399" fill-opacity="0.72"><animate attributeName="width" from="0" to="120" dur="1.2s" begin="0.4s" fill="freeze"/></rect><rect x="1000" y="92" width="96" height="12" rx="3" fill="#34d399" fill-opacity="0.59"><animate attributeName="width" from="0" to="96" dur="1.2s" begin="0.5s" fill="freeze"/></rect><rect x="1000" y="114" width="70" height="12" rx="3" fill="#34d399" fill-opacity="0.46"><animate attributeName="width" from="0" to="70" dur="1.2s" begin="0.6000000000000001s" fill="freeze"/></rect><rect x="1000" y="136" width="48" height="12" rx="3" fill="#34d399" fill-opacity="0.33"><animate attributeName="width" from="0" to="48" dur="1.2s" begin="0.7s" fill="freeze"/></rect><circle cx="1055" cy="164" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1111" cy="155" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1091" cy="169" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1010" cy="184" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1006" cy="182" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1012" cy="167" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1072" cy="189" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1021" cy="171" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1107" cy="190" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1098" cy="169" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1166" cy="147" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1146" cy="159" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1025" cy="167" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1052" cy="191" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1031" cy="185" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1109" cy="167" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1093" cy="156" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1010" cy="172" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1116" cy="168" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1053" cy="182" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1077" cy="168" r="2.6" fill="#f472b6" fill-opacity=".8"/><circle cx="1135" cy="177" r="2.6" fill="#f472b6" fill-opacity=".8"/></svg>
+<svg class="charts" id="live" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span class="live-tag"><i></i>LIVE</span>
     <div class="bt"><h3>James Vasanth S</h3><p>Data Analyst · Business Intelligence · AI Data</p></div>
   </div>
 
@@ -591,6 +593,76 @@ document.getElementById('cform').onsubmit=e=>{e.preventDefault();const f=new For
   const body=`Hi James,\n\n${f.get('message')}\n\n— ${f.get('name')} (${f.get('email')})`;
   location.href=`mailto:jamesvasanth1712@gmail.com?subject=${encodeURIComponent(f.get('subject')||'Portfolio enquiry')}&body=${encodeURIComponent(body)}`};
 document.getElementById('yr').textContent=new Date().getFullYear();
+
+// live analytics charts in the banner
+(function(){
+  const svg=document.getElementById('live'); if(!svg) return;
+  const NS='http://www.w3.org/2000/svg', R=Math.random;
+  const el=(t,a,p=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+  const lab=(x,y,t,c)=>{const e=el('text',{x,y,fill:c,'font-family':'monospace','font-size':11});e.textContent=t;return e};
+  svg.innerHTML='<defs><linearGradient id="lb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6366f1" stop-opacity=".25"/></linearGradient><linearGradient id="la" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".5"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs>';
+  const TOP=82, BASE=186;
+  for(const y of [TOP,TOP+35,TOP+70,BASE]) el('line',{x1:30,y1:y,x2:1170,y2:y,stroke:'#94a3b8','stroke-opacity':.1,'stroke-dasharray':'3 6'});
+
+  // bar chart
+  lab(40,68,'Monthly Revenue','#c4b5fd');
+  const NB=12, bars=[], bv=[], bt=[];
+  for(let i=0;i<NB;i++){const v=.3+.6*i/NB+R()*.15;bv.push(0);bt.push(Math.min(1,v));
+    bars.push(el('rect',{x:40+i*17,width:11,rx:2.5,fill:'url(#lb)'}))}
+  el('line',{x1:36,y1:BASE,x2:245,y2:BASE,stroke:'#94a3b8','stroke-opacity':.35});
+
+  // line + area chart
+  lab(268,68,'Sales Trend · Live','#67e8f9');
+  const NL=14, lx=i=>268+i*15, lv=[], lt=[], lv2=[], lt2=[];
+  for(let i=0;i<NL;i++){const v=.25+.5*i/NL+R()*.2;lv.push(v);lt.push(v);lv2.push(v*.7);lt2.push(v*.7)}
+  const area=el('polygon',{fill:'url(#la)'});
+  const line2=el('polyline',{fill:'none',stroke:'#34d399','stroke-width':1.6,'stroke-opacity':.7,'stroke-dasharray':'5 4'});
+  const line=el('polyline',{fill:'none',stroke:'#22d3ee','stroke-width':2.4,'stroke-linejoin':'round'});
+  const head=el('circle',{r:4,fill:'#22d3ee'});
+  const ring=el('circle',{r:4,fill:'none',stroke:'#22d3ee','stroke-width':1.5});
+
+  // donut
+  const cx=965, cy=134, r=36, C=2*Math.PI*r;
+  lab(925,68,'Category Share','#fcd34d');
+  const dg=el('g',{}); dg.style.transformOrigin=cx+'px '+cy+'px'; dg.style.animation='spin 26s linear infinite';
+  const cols=['#a855f7','#22d3ee','#f59e0b'], dv=[.33,.33,.34], dt=[.45,.3,.25];
+  const segs=cols.map(c=>el('circle',{cx,cy,r,fill:'none',stroke:c,'stroke-width':13,transform:`rotate(-90 ${cx} ${cy})`},dg));
+  const dtext=el('text',{x:cx,y:cy+4,'text-anchor':'middle',fill:'#e2e8f0','font-family':'monospace','font-size':12});
+
+  // top regions + scatter
+  lab(1040,68,'Top Regions','#86efac');
+  const NR=5, rb=[], rv=[], rt=[];
+  for(let i=0;i<NR;i++){rv.push(0);rt.push(1-i*.17);rb.push(el('rect',{x:1040,y:80+i*15,height:8,rx:2.5,fill:'#34d399','fill-opacity':.9-i*.13}))}
+  const dots=[];for(let i=0;i<16;i++){const x=1040+R()*120;dots.push({e:el('circle',{r:2.3,fill:'#f472b6','fill-opacity':.85}),x,y:185-(x-1040)*.18-R()*18,tx:0,ty:0})}
+
+  // new data every tick, smooth easing every frame
+  function tick(){
+    bt.shift(); bt.push(Math.min(1,Math.max(.25,bt[bt.length-1]+(R()-.45)*.35))); bv.shift(); bv.push(0);
+    lt.shift(); lt.push(Math.min(.95,Math.max(.1,lt[lt.length-1]+(R()-.45)*.25))); lv.shift(); lv.push(lv[lv.length-1]);
+    lt2.shift(); lt2.push(Math.min(.8,Math.max(.05,lt2[lt2.length-1]+(R()-.5)*.2))); lv2.shift(); lv2.push(lv2[lv2.length-1]);
+    let a=.3+R()*.25,b=.2+R()*.2; dt[0]=a;dt[1]=b;dt[2]=1-a-b;
+    const w=[...Array(NR)].map(()=>.35+R()*.65).sort((x,y)=>y-x); w.forEach((v,i)=>rt[i]=v);
+    dots.forEach(d=>{d.tx=(R()-.5)*8;d.ty=(R()-.5)*8});
+  }
+  const ease=(c,t,k=.08)=>c+(t-c)*k, H=BASE-TOP;
+  function frame(){
+    for(let i=0;i<NB;i++){bv[i]=ease(bv[i],bt[i]);const h=bv[i]*H;bars[i].setAttribute('y',BASE-h);bars[i].setAttribute('height',h)}
+    const pts=[],pts2=[];
+    for(let i=0;i<NL;i++){lv[i]=ease(lv[i],lt[i]);lv2[i]=ease(lv2[i],lt2[i]);pts.push(lx(i)+','+(BASE-lv[i]*H).toFixed(1));pts2.push(lx(i)+','+(BASE-lv2[i]*H).toFixed(1))}
+    line.setAttribute('points',pts.join(' '));line2.setAttribute('points',pts2.join(' '));
+    area.setAttribute('points',lx(0)+','+BASE+' '+pts.join(' ')+' '+lx(NL-1)+','+BASE);
+    const hy=BASE-lv[NL-1]*H; head.setAttribute('cx',lx(NL-1));head.setAttribute('cy',hy);ring.setAttribute('cx',lx(NL-1));ring.setAttribute('cy',hy);
+    const t=(performance.now()/1000)%1.4/1.4; ring.setAttribute('r',4+t*10); ring.setAttribute('stroke-opacity',1-t);
+    let off=0; for(let i=0;i<3;i++){dv[i]=ease(dv[i],dt[i],.05);segs[i].setAttribute('stroke-dasharray',`${Math.max(0,dv[i]*C-3)} ${C}`);segs[i].setAttribute('stroke-dashoffset',-off*C);off+=dv[i]}
+    dtext.textContent=Math.round(dv[0]*100)+'%';
+    for(let i=0;i<NR;i++){rv[i]=ease(rv[i],rt[i]);rb[i].setAttribute('width',rv[i]*120)}
+    dots.forEach(d=>{d.e.setAttribute('cx',d.x+(d.cx=ease(d.cx||0,d.tx,.04)));d.e.setAttribute('cy',d.y+(d.cy=ease(d.cy||0,d.ty,.04)))});
+    requestAnimationFrame(frame);
+  }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){bt.forEach((v,i)=>bv[i]=v);rt.forEach((v,i)=>rv[i]=v);frame();return}
+  frame(); setInterval(tick,1300);
+})();
+
 </script>
 </body>
 </html>
