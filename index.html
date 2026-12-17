@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>James Vasanth S | Data Analyst · BI Analyst · AI Data</title>
+<meta name="description" content="James Vasanth S – Data Analyst & Business Intelligence Analyst at IITM Pravartak. Python, SQL, Power BI, Tableau, ETL, RAG and AI evaluation.">
+<meta property="og:title" content="James Vasanth S | Data Analyst">
+<meta property="og:description" content="Data Analyst · BI Analyst · AI Data Engineer – Python, SQL, Power BI, Tableau, ETL, RAG.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2305070f'/><text x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='800' font-size='28' fill='%23a78bfa'>JV</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070f; --bg2:#0a0e1a; --card:#0d1222; --line:#1c2338; --txt:#c7cede; --dim:#7c869e; --white:#f4f6fb;
+  --violet:#a855f7; --blue:#3b82f6; --cyan:#22d3ee; --green:#34d399; --amber:#f59e0b;
+  --grad:linear-gradient(90deg,#a855f7,#6366f1 45%,#3b82f6);
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{width:min(1150px,92vw);margin:0 auto}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+section{padding:110px 0 40px;position:relative}
+.eyebrow{font-family:'JetBrains Mono',monospace;color:var(--cyan);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+h2.title{font-size:clamp(2.1rem,5vw,3.2rem);font-weight:800;line-height:1.1;margin:.35rem 0 1rem}
+.lead{color:var(--dim);max-width:640px;font-size:1.05rem}
+.bg-grid{position:fixed;inset:0;z-index:-2;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.25;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+.glow{position:fixed;z-index:-1;border-radius:50%;filter:blur(120px);opacity:.28;pointer-events:none}
+.glow.a{width:520px;height:520px;background:#7c3aed;top:-180px;left:-160px}
+.glow.b{width:480px;height:480px;background:#0ea5e9;top:30%;right:-200px;opacity:.18}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
+nav.scrolled{background:rgba(5,7,15,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-weight:800;font-size:1.45rem;color:var(--white)}
+.logo span{color:var(--violet)}
+.links{display:flex;gap:30px;list-style:none}
+.links a{color:var(--dim);font-weight:500;transition:.2s;position:relative}
+.links a:hover,.links a.active{color:var(--white)}
+.links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--grad);border-radius:2px}
+.burger{display:none;background:none;border:0;color:var(--white);cursor:pointer;padding:6px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:999px;font-weight:600;font-size:1rem;cursor:pointer;transition:.25s;border:1px solid var(--line);position:relative;overflow:hidden}
+.btn.primary{background:linear-gradient(180deg,#1e2540,#0f1426);color:var(--white);box-shadow:0 10px 30px -10px rgba(124,58,237,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn.primary::before{content:"";position:absolute;top:0;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,#c4b5fd,transparent)}
+.btn.ghost{background:transparent;color:var(--white)}
+.btn.ghost::after{content:"";position:absolute;bottom:0;left:25%;right:25%;height:2px;background:linear-gradient(90deg,transparent,#e2e8f0,transparent);opacity:.6}
+.btn:hover{transform:translateY(-3px);border-color:#4c3a8a}
+
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:40px;padding-top:110px}
+.hi{font-family:'JetBrains Mono',monospace;color:var(--green);font-size:.95rem;display:flex;align-items:center;gap:10px}
+.hi .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-size:clamp(2.2rem,5.4vw,4.3rem);font-weight:800;line-height:1.02;color:var(--white);margin:16px 0 12px;letter-spacing:-.02em}
+.roles{font-size:clamp(1.2rem,2.6vw,1.6rem);font-weight:600;min-height:2.4em;color:var(--txt)}
+.roles .typed{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.caret{display:inline-block;width:3px;height:1.1em;background:var(--violet);vertical-align:-3px;margin-left:4px;animation:blink 1s steps(2) infinite}
+@keyframes blink{to{opacity:0}}
+.hero p.sum{color:var(--dim);max-width:560px;margin:14px 0 30px;font-size:1.05rem}
+.ctas{display:flex;gap:16px;flex-wrap:wrap}
+.socials{display:flex;gap:14px;margin-top:34px}
+.socials a{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--txt);transition:.25s}
+.socials a:hover{color:var(--white);border-color:var(--violet);transform:translateY(-3px);box-shadow:0 8px 24px -8px rgba(168,85,247,.6)}
+.socials svg{width:21px;height:21px}
+
+/* orbit */
+.orbit{--s:min(540px,88vw);width:var(--s);height:var(--s);position:relative;margin:0 auto}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(148,163,184,.16);top:50%;left:50%;transform:translate(-50%,-50%)}
+.ring.r1{width:62%;height:62%}
+.ring.r2{width:96%;height:96%}
+.spin{position:absolute;inset:0;animation:spin var(--d) linear infinite}
+.spin.rev{animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.node{position:absolute;top:50%;left:50%;width:0;height:0;transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a)))}
+.chip{position:absolute;width:var(--c,54px);height:var(--c,54px);margin:calc(var(--c,54px) / -2) 0 0 calc(var(--c,54px) / -2);border-radius:16px;background:#f1f4fa;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 10px 30px -8px rgba(99,102,241,.55);animation:spin var(--d) linear infinite reverse}
+.spin.rev .chip{animation-direction:normal}
+.chip img{width:62%;height:62%;object-fit:contain}
+.chip .tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) scale(.9);background:#111827;color:#fff;font-size:.72rem;padding:3px 9px;border-radius:6px;white-space:nowrap;opacity:0;transition:.2s;pointer-events:none;font-family:'JetBrains Mono',monospace}
+.chip:hover .tip{opacity:1;transform:translateX(-50%) scale(1)}
+.orbit:hover .spin,.orbit:hover .chip{animation-play-state:paused}
+.center{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
+.center b{font-size:clamp(2.6rem,9vw,4.4rem);font-weight:700;background:linear-gradient(180deg,#f4f6fb 20%,#4b5563);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em;line-height:1}
+.center small{display:block;font-family:'JetBrains Mono',monospace;color:var(--dim);font-size:.75rem;letter-spacing:.2em;margin-top:8px}
+
+/* banner */
+.banner{margin-top:30px;border-radius:24px;overflow:hidden;position:relative;min-height:230px;display:grid;place-items:center;text-align:center;border:1px solid var(--line);background:linear-gradient(110deg,#1b0f2e 0%,#0f2236 50%,#0b3b3a 100%)}
+.banner pre{position:absolute;inset:0;padding:20px 30px;font-family:'JetBrains Mono',monospace;font-size:.82rem;line-height:1.7;color:#7dd3fc;opacity:.33;filter:blur(1.6px);text-align:left;white-space:pre;overflow:hidden}
+.banner pre i{color:#c4b5fd;font-style:normal}.banner pre u{color:#86efac;text-decoration:none}
+.banner .bt{position:relative}
+.banner h3{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;color:#fff;letter-spacing:.01em;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.banner p{font-size:clamp(1.05rem,2.5vw,1.4rem);color:#e2e8f0}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center}
+.stat b{display:block;font-size:2.3rem;font-weight:800;color:var(--white)}
+.stat span{color:var(--dim);font-size:.92rem}
+
+/* about */
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start}
+.about p{color:var(--txt);margin-bottom:14px;font-size:1.05rem}
+.term{background:#0a0f1c;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-family:'JetBrains Mono',monospace;font-size:.86rem}
+.term .bar{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center}
+.term .bar i{width:11px;height:11px;border-radius:50%;display:block}
+.term .bar span{margin-left:10px;color:var(--dim);font-size:.78rem}
+.term .body{padding:18px 20px;line-height:1.9}
+.term .k{color:var(--violet)}.term .s{color:var(--green)}.term .c{color:var(--dim)}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:.3s;position:relative;overflow:hidden}
+.svc::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(139,92,246,.14),transparent 45%);opacity:0;transition:.3s}
+.svc:hover{transform:translateY(-6px);border-color:#3b2f6b}
+.svc:hover::before{opacity:1}
+.svc .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;margin-bottom:18px;background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.3)}
+.svc h3{color:var(--white);font-size:1.2rem;margin-bottom:8px}
+.svc p{color:var(--dim);font-size:.95rem;margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:.72rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--txt);background:rgba(255,255,255,.02)}
+
+/* skill groups */
+.groups{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:22px}
+.grp{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.grp h4{font-family:'JetBrains Mono',monospace;font-size:.85rem;margin-bottom:12px;letter-spacing:.06em}
+
+/* timeline */
+.tl{margin-top:40px;position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--violet),var(--blue),transparent)}
+.job{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;margin-bottom:22px}
+.job::before{content:"";position:absolute;left:-31px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--violet)}
+.job.now::before{background:var(--green);border-color:var(--green);box-shadow:0 0 14px var(--green)}
+.job .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.job h3{color:var(--white);font-size:1.25rem}
+.job .when{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--cyan)}
+.job .org{color:var(--violet);font-weight:500;margin:2px 0 12px}
+.job ul{list-style:none;display:grid;gap:7px}
+.job li{padding-left:22px;position:relative;color:var(--txt);font-size:.97rem}
+.job li::before{content:"▹";position:absolute;left:0;color:var(--violet)}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:40px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.3s;display:flex;flex-direction:column}
+.proj:hover{transform:translateY(-6px);border-color:#3b2f6b;box-shadow:0 24px 50px -24px rgba(99,102,241,.5)}
+.proj .viz{height:170px;position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+.proj .viz svg{width:100%;height:100%}
+.proj .badge{position:absolute;top:14px;left:14px;font-family:'JetBrains Mono',monospace;font-size:.7rem;padding:4px 10px;border-radius:999px;background:rgba(5,7,15,.75);border:1px solid var(--line);color:var(--green)}
+.proj .pb{padding:24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.proj h3{color:var(--white);font-size:1.3rem}
+.proj .meta{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--dim)}
+.proj ul{list-style:none;display:grid;gap:7px}
+.proj li{padding-left:20px;position:relative;font-size:.94rem}
+.proj li::before{content:"✓";position:absolute;left:0;color:var(--green);font-size:.85rem}
+.proj .tags{margin-top:auto;padding-top:6px}
+
+/* edu */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+.box h3{color:var(--white);font-size:1.15rem;margin-bottom:16px;display:flex;gap:10px;align-items:center}
+.item{padding:14px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0;padding-top:0}
+.item b{color:var(--white);display:block}
+.item span{color:var(--dim);font-size:.92rem}
+
+/* contact */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;margin-top:40px}
+.cards{display:grid;gap:14px}
+.ccard{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;transition:.25s}
+.ccard:hover{border-color:var(--violet);transform:translateX(4px)}
+.ccard .ci{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(59,130,246,.12);color:var(--blue);flex:none}
+.ccard .ci svg{width:21px;height:21px}
+.ccard small{color:var(--dim);display:block;font-size:.8rem}
+.ccard b{color:var(--white);font-weight:500;word-break:break-all}
+form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:grid;gap:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--white);font:inherit;outline:none;transition:.2s}
+input:focus,textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(168,85,247,.15)}
+textarea{min-height:140px;resize:vertical}
+form .btn{justify-content:center;background:var(--grad);border:0;color:#fff}
+
+footer{border-top:1px solid var(--line);margin-top:90px;padding:30px 0;color:var(--dim);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.to-top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s;z-index:40;font-size:1.2rem}
+.to-top.show{opacity:1;pointer-events:auto}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:120px;gap:60px}
+  .hero p.sum{margin-left:auto;margin-right:auto}
+  .hi,.ctas,.socials{justify-content:center}
+  .about,.contact,.edu{grid-template-columns:1fr}
+  .services{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  .links{position:fixed;top:70px;left:0;right:0;flex-direction:column;gap:0;background:rgba(5,7,15,.97);border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .35s}
+  .links.open{max-height:400px}
+  .links li a{display:block;padding:15px 6vw}
+  .links a.active::after{display:none}
+  .burger{display:block}
+  .services,.projects,.groups,.row2{grid-template-columns:1fr}
+  .orbit{--s:min(540px,76vw)}
+  .orbit .chip{--c:40px;border-radius:11px}
+  .hero h1{font-size:2.3rem}
+  section{padding-top:90px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="glow a"></div><div class="glow b"></div>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#home" class="logo">JV<span>.</span></a>
+    <ul class="links" id="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="wrap hero" id="home">
+  <div>
+    <div class="hi"><span class="dot"></span>Open to new opportunities</div>
+    <h1>Hi, I'm<br><span class="grad">James Vasanth S</span></h1>
+    <div class="roles"><span class="typed" id="typed"></span><span class="caret"></span></div>
+    <p class="sum">Data Analyst at <b style="color:var(--white)">IITM Pravartak Technologies Foundation</b>, working on real-time AI and analytics projects. I turn raw data into dashboards, insights and decisions with Python, SQL, Power BI, Tableau, ETL and RAG.</p>
+    <div class="ctas">
+      <a class="btn primary" href="assets/James_Vasanth_Resume.pdf" download>My Resume
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+      <a class="btn ghost" href="#contact">Contact Me</a>
+    </div>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/james-vasanth-s-184162317" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <a href="https://github.com/JamesVasanth1712" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg></a>
+      <a href="mailto:jamesvasanth1712@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+      <a href="https://wa.me/918056354804" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88zm8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg></a>
+    </div>
+  </div>
+
+  <!-- rotating skills -->
+  <div class="orbit" id="orbit" aria-label="Skills">
+    <div class="ring r1"></div><div class="ring r2"></div>
+    <div class="spin" style="--d:28s" id="inner"></div>
+    <div class="spin rev" style="--d:46s" id="outer"></div>
+    <div class="center"><div><b>Skills</b><small>DATA · BI · AI</small></div></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="banner reveal">
+<pre><i>SELECT</i> region, <i>SUM</i>(sales) <i>AS</i> revenue
+<i>FROM</i> fact_sales f <i>JOIN</i> dim_store s <i>ON</i> f.store_id = s.id
+<i>GROUP BY</i> region <i>ORDER BY</i> revenue <i>DESC</i>;
+
+<i>import</i> pandas <i>as</i> pd
+df = pd.read_csv(<u>"chatbot_logs.csv"</u>)
+df = df.dropna().query(<u>"latency_ms &lt; 3000"</u>)
+kpi = df.groupby(<u>"intent"</u>)[<u>"accuracy"</u>].mean()
+
+Revenue YoY = <i>DIVIDE</i>([Sales] - [Sales LY], [Sales LY])
+retriever = vector_store.as_retriever(k=<u>5</u>)   <i># RAG</i>
+</pre>
+    <div class="bt"><h3>James Vasanth S</h3><p>Data Analyst · Business Intelligence · AI Data</p></div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><b data-count="1" data-suffix="+">0</b><span>Year at IITM Pravartak</span></div>
+    <div class="stat"><b data-count="4">0</b><span>Major analytics projects</span></div>
+    <div class="stat"><b data-count="3">0</b><span>Industry roles</span></div>
+    <div class="stat"><b data-count="50" data-suffix="+">0</b><span>Tools & skills</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about">
+    <div class="reveal">
+      <div class="eyebrow">// about me</div>
+      <h2 class="title">Turning <span class="grad">raw data</span> into decisions</h2>
+      <p>I'm a Data Analyst, Business Intelligence Analyst and AI data professional based in Tamil Nadu. Since September 2025 I've been at <b style="color:var(--white)">IITM Pravartak Technologies Foundation, Chennai</b>, working on government and enterprise analytics projects.</p>
+      <p>My day to day covers data extraction, cleaning, transformation and validation with Python and SQL; building Power BI dashboards for KPI tracking; evaluating AI chatbots and RAG pipelines; and analysing application, system and speech AI logs to find errors, anomalies and root causes.</p>
+      <p>I hold a B.Com (Computer Applications) and a Diploma in Psychology from Madurai Kamaraj University, which helps me understand the people behind the numbers and communicate insights clearly to stakeholders.</p>
+    </div>
+    <div class="term reveal">
+      <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>james@analytics:~</span></div>
+      <div class="body">
+        <div><span class="s">$</span> whoami</div>
+        <div class="c">james_vasanth_s · data_analyst</div>
+        <div><span class="s">$</span> cat profile.json</div>
+        <div>{</div>
+        <div>&nbsp;&nbsp;<span class="k">"role"</span>: <span class="s">"Data / BI Analyst"</span>,</div>
+        <div>&nbsp;&nbsp;<span class="k">"company"</span>: <span class="s">"IITM Pravartak"</span>,</div>
+        <div>&nbsp;&nbsp;<span class="k">"location"</span>: <span class="s">"Chennai, TN"</span>,</div>
+        <div>&nbsp;&nbsp;<span class="k">"core"</span>: [<span class="s">"Python"</span>, <span class="s">"SQL"</span>, <span class="s">"Power BI"</span>],</div>
+        <div>&nbsp;&nbsp;<span class="k">"ai"</span>: [<span class="s">"RAG"</span>, <span class="s">"NLP"</span>, <span class="s">"ASR/TTS"</span>],</div>
+        <div>&nbsp;&nbsp;<span class="k">"languages"</span>: [<span class="s">"English"</span>, <span class="s">"Tamil"</span>]</div>
+        <div>}</div>
+        <div><span class="s">$</span> <span class="caret" style="height:14px;width:8px"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS & SERVICES -->
+<section id="skills">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center">
+      <div class="eyebrow">// what I do</div>
+      <h2 class="title"><span class="grad">Skills & Services</span></h2>
+      <p class="lead" style="margin:0 auto">End-to-end analytics: from messy source data to clean models, dashboards, and AI quality evaluation.</p>
+    </div>
+    <div class="services">
+      <div class="svc reveal"><div class="ic">📊</div><h3>Dashboards & BI Reporting</h3><p>Interactive Power BI and Tableau dashboards for KPI tracking, trend analysis and performance monitoring.</p><div class="tags"><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">Excel</span></div></div>
+      <div class="svc reveal"><div class="ic">⚙️</div><h3>Data Engineering & ETL</h3><p>Extraction, cleaning, transformation, validation, integration and data modeling for reliable pipelines.</p><div class="tags"><span class="tag">ETL</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Snowflake</span><span class="tag">Pipelines</span></div></div>
+      <div class="svc reveal"><div class="ic">🤖</div><h3>AI / GenAI & RAG</h3><p>Building and evaluating RAG chatbots: retrieval quality, response validation and knowledge coverage.</p><div class="tags"><span class="tag">RAG</span><span class="tag">NLP</span><span class="tag">Model Evaluation</span><span class="tag">Predictive Analytics</span></div></div>
+      <div class="svc reveal"><div class="ic">📈</div><h3>Exploratory Data Analysis</h3><p>EDA and statistical analysis on structured and unstructured data to uncover patterns and insights.</p><div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">EDA</span><span class="tag">Classification</span><span class="tag">Regression</span></div></div>
+      <div class="svc reveal"><div class="ic">🛰️</div><h3>Log & Performance Analytics</h3><p>Application, system and speech AI log analysis with Grafana and Kibana monitoring dashboards.</p><div class="tags"><span class="tag">Grafana</span><span class="tag">Kibana</span><span class="tag">Log Analytics</span><span class="tag">ASR / TTS</span></div></div>
+      <div class="svc reveal"><div class="ic">🤝</div><h3>Business Analysis</h3><p>Requirement gathering, stakeholder management, root cause analysis, UAT support and clear documentation.</p><div class="tags"><span class="tag">Requirements</span><span class="tag">KPI Tracking</span><span class="tag">RCA</span><span class="tag">UAT</span></div></div>
+    </div>
+
+    <div class="groups">
+      <div class="grp reveal"><h4 style="color:#facc15">▸ ANALYTICS & BI</h4><div class="tags"><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">Excel</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">Zoho Analytics</span><span class="tag">Google Analytics</span><span class="tag">KPI Dashboards</span><span class="tag">Data Visualization</span></div></div>
+      <div class="grp reveal"><h4 style="color:#f59e0b">▸ PROGRAMMING & DATABASES</h4><div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">Oracle SQL</span></div></div>
+      <div class="grp reveal"><h4 style="color:#60a5fa">▸ DATA ENGINEERING</h4><div class="tags"><span class="tag">ETL</span><span class="tag">EDA</span><span class="tag">Data Extraction</span><span class="tag">Data Cleaning</span><span class="tag">Data Transformation</span><span class="tag">Data Validation</span><span class="tag">Data Integration</span><span class="tag">Data Modeling</span><span class="tag">Data Pipelines</span><span class="tag">Structured & Unstructured Data</span></div></div>
+      <div class="grp reveal"><h4 style="color:#2dd4bf">▸ AI & GENAI</h4><div class="tags"><span class="tag">RAG Build</span><span class="tag">RAG Evaluation</span><span class="tag">Chatbot Evaluation</span><span class="tag">AI Model Evaluation</span><span class="tag">Retrieval Quality</span><span class="tag">NLP</span><span class="tag">ASR</span><span class="tag">TTS</span><span class="tag">Speech Analytics</span><span class="tag">Classification</span><span class="tag">Regression</span><span class="tag">Predictive Analytics</span></div></div>
+      <div class="grp reveal"><h4 style="color:#c084fc">▸ BUSINESS ANALYSIS</h4><div class="tags"><span class="tag">Requirement Gathering</span><span class="tag">Stakeholder Management</span><span class="tag">Business Process Analysis</span><span class="tag">KPI Tracking</span><span class="tag">Root Cause Analysis</span><span class="tag">UAT Support</span><span class="tag">Documentation & Reporting</span></div></div>
+      <div class="grp reveal"><h4 style="color:#22d3ee">▸ CLOUD & MONITORING</h4><div class="tags"><span class="tag">AWS</span><span class="tag">Microsoft Azure</span><span class="tag">Snowflake</span><span class="tag">Grafana</span><span class="tag">Kibana</span><span class="tag">Log Analytics</span><span class="tag">Performance Monitoring</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">// career</div>
+      <h2 class="title">Work <span class="grad">Experience</span></h2>
+    </div>
+    <div class="tl">
+      <div class="job now reveal">
+        <div class="top"><h3>Data Analyst · Business Analyst · BI Analyst</h3><span class="when">Sep 2025 – Present</span></div>
+        <div class="org">IITM Pravartak Technologies Foundation, Chennai</div>
+        <ul>
+          <li>Performed data extraction, cleaning, transformation, validation and analysis using Python and SQL.</li>
+          <li>Developed interactive Power BI dashboards and BI reports for KPI tracking, trend analysis and decision support.</li>
+          <li>Worked on AI/GenAI solution evaluation, including chatbot response validation and retrieval quality analysis.</li>
+          <li>Analyzed application and system logs to identify errors, anomalies, recurring patterns and performance issues.</li>
+          <li>Supported ETL, data integration, data modeling and structured/unstructured data processing.</li>
+          <li>Gathered requirements and collaborated with stakeholders, technical teams and domain experts.</li>
+        </ul>
+      </div>
+      <div class="job reveal">
+        <div class="top"><h3>Junior Data Analyst Intern</h3><span class="when">Nov 2024 – Dec 2024</span></div>
+        <div class="org">Zudio · Trent Limited, Chennai</div>
+        <ul><li>Analyzed sales data using Excel, Python, SQL, Tableau and Power BI to identify sales trends, product performance and actionable business insights.</li></ul>
+      </div>
+      <div class="job reveal">
+        <div class="top"><h3>Data Analyst Intern</h3><span class="when">Oct 2024 – Nov 2024</span></div>
+        <div class="org">Afame Technologies, Chennai</div>
+        <ul><li>Performed data analysis, research, visualization and reporting to support project requirements and data-driven business insights.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">// featured work</div>
+      <h2 class="title">Key <span class="grad">Projects</span></h2>
+      <p class="lead">Real-world analytics and AI projects delivered at IITM Pravartak Technologies Foundation.</p>
+    </div>
+    <div class="projects">
+
+      <article class="proj reveal">
+        <div class="viz"><span class="badge">● Sep 2025 – Present</span>
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#2e1065"/><stop offset="1" stop-color="#0c1a3a"/></linearGradient></defs><rect width="400" height="170" fill="url(#g1)"/>
+            <rect x="40" y="48" width="190" height="34" rx="14" fill="#1e293b"/><text x="56" y="70" fill="#cbd5e1" font-family="monospace" font-size="11">What does CAG audit report say?</text>
+            <rect x="150" y="96" width="210" height="44" rx="14" fill="#6d28d9"/><text x="166" y="115" fill="#fff" font-family="monospace" font-size="10.5">As per the audit reference …</text><text x="166" y="130" fill="#c4b5fd" font-family="monospace" font-size="9">source ✓ validated</text>
+            <circle cx="320" cy="50" r="18" fill="none" stroke="#a78bfa" stroke-dasharray="4 4"><animateTransform attributeName="transform" type="rotate" from="0 320 50" to="360 320 50" dur="8s" repeatCount="indefinite"/></circle><text x="320" y="54" text-anchor="middle" fill="#e9d5ff" font-family="monospace" font-size="10">RAG</text></svg>
+        </div>
+        <div class="pb">
+          <h3>CAG Auditor Chatbot Analysis</h3>
+          <div class="meta">AI chatbot for government audit & compliance queries</div>
+          <ul>
+            <li>Contributed to building and evaluating an AI-powered RAG chatbot designed for government audit and compliance queries.</li>
+            <li>Compared chatbot responses against official audit references to validate accuracy and consistency.</li>
+            <li>Identified retrieval gaps, response inconsistencies and knowledge coverage issues.</li>
+            <li>Analyzed user interactions and feedback metrics to improve response quality.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">RAG</span><span class="tag">Power BI</span></div>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="viz"><span class="badge">● Sep 2025 – Present</span>
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice"><rect width="400" height="170" fill="#071a1f"/>
+            <g stroke="#123" stroke-width="1"><path d="M0 50h400M0 90h400M0 130h400"/></g>
+            <polyline fill="none" stroke="#22d3ee" stroke-width="2.5" points="0,120 40,110 80,115 120,95 160,100 200,60 220,125 260,98 300,104 340,80 400,88"/>
+            <polyline fill="none" stroke="#34d399" stroke-width="1.5" opacity=".7" points="0,140 50,134 100,138 150,128 200,132 250,120 300,126 350,116 400,120"/>
+            <circle cx="200" cy="60" r="6" fill="#ef4444"><animate attributeName="r" values="5;10;5" dur="1.6s" repeatCount="indefinite"/></circle><text x="212" y="52" fill="#fca5a5" font-family="monospace" font-size="10">anomaly · ERR 503</text>
+            <text x="20" y="34" fill="#67e8f9" font-family="monospace" font-size="10">[INFO] app · system · ops logs</text></svg>
+        </div>
+        <div class="pb">
+          <h3>Sambove Log Analysis Monitoring</h3>
+          <div class="meta">Application, system & operational log intelligence</div>
+          <ul>
+            <li>Processed large-scale application and system logs through cleaning, transformation and validation.</li>
+            <li>Identified recurring errors, anomalies, trends and root causes of critical incidents.</li>
+            <li>Developed Grafana and Kibana dashboards to visualize system health and performance.</li>
+            <li>Worked with technical teams to improve troubleshooting and incident resolution.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Grafana</span><span class="tag">Kibana</span></div>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="viz"><span class="badge">● Sep 2025 – Present</span>
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice"><rect width="400" height="170" fill="#1a0f05"/>
+            <g fill="#f59e0b" id="wave"></g>
+            <text x="20" y="150" fill="#fcd34d" font-family="monospace" font-size="10">accuracy · errors · benchmarks</text>
+            <text x="20" y="34" fill="#fde68a" font-family="monospace" font-size="10">ASR → "vanakkam, how can I help?"</text></svg>
+        </div>
+        <div class="pb">
+          <h3>ASR & TTS Log Analysis</h3>
+          <div class="meta">Speech-to-Text and Text-to-Speech quality analytics</div>
+          <ul>
+            <li>Analyzed Speech-to-Text (ASR) and Text-to-Speech (TTS) model outputs and logs.</li>
+            <li>Evaluated transcription accuracy, speech generation quality and model performance metrics.</li>
+            <li>Performed benchmarking and validation against predefined quality standards.</li>
+            <li>Reported error patterns and recommendations to improve speech AI performance.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Speech Analytics</span></div>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="viz"><span class="badge">● Sep 2025 – Present</span>
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice"><rect width="400" height="170" fill="#06122a"/>
+            <g fill="none" stroke="#1e3a8a"><ellipse cx="200" cy="85" rx="150" ry="62"/><ellipse cx="200" cy="85" rx="90" ry="62"/><ellipse cx="200" cy="85" rx="30" ry="62"/><path d="M50 85h300M65 55h270M65 115h270"/></g>
+            <g id="dots"></g>
+            <path d="M120 70 Q200 20 280 95" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="5 5"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1s" repeatCount="indefinite"/></path>
+            <text x="20" y="160" fill="#93c5fd" font-family="monospace" font-size="10">global events · trends · patterns</text></svg>
+        </div>
+        <div class="pb">
+          <h3>GDELT Event Analysis</h3>
+          <div class="meta">Large-scale global event intelligence</div>
+          <ul>
+            <li>Analyzed large-scale global event datasets to identify trends, patterns and relationships.</li>
+            <li>Performed data cleaning, preprocessing, filtering and transformation to improve quality.</li>
+            <li>Conducted EDA with Python and SQL and built Power BI dashboards.</li>
+            <li>Generated BI reports and summaries for stakeholder decision-making.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">EDA</span></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">// learning</div>
+      <h2 class="title">Education & <span class="grad">Certifications</span></h2>
+    </div>
+    <div class="edu">
+      <div class="box reveal">
+        <h3>🎓 Education</h3>
+        <div class="item"><b>B.Com (Computer Applications)</b><span>Madurai Kamaraj University · 2021 – 2024 · 75%</span></div>
+        <div class="item"><b>Diploma / Certification in Psychology</b><span>Madurai Kamaraj University · 2022 – 2024</span></div>
+        <div class="item"><b>Languages</b><span>English · Tamil (fluent)</span></div>
+      </div>
+      <div class="box reveal">
+        <h3>🏅 Certifications</h3>
+        <div class="item"><b>Data Analytics Certification</b><span>Greens Technologies, Chennai</span></div>
+        <div class="item"><b>AI, Machine Learning & Data Science</b><span>IITM Pravartak Technologies Foundation</span></div>
+        <div class="item"><b>IoT, Cloud Computing, Data Science & AI</b><span>Naan Mudhalvan</span></div>
+        <div class="item"><b>Certification in Psychology</b><span>Madurai Kamaraj University</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">// get in touch</div>
+      <h2 class="title">Let's work <span class="grad">together</span></h2>
+      <p class="lead">Open to Data Analyst, BI Analyst and AI Data roles. Drop a message and I'll get back to you.</p>
+    </div>
+    <div class="contact">
+      <div class="cards reveal">
+        <a class="ccard" href="mailto:jamesvasanth1712@gmail.com"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div><small>Email</small><b>jamesvasanth1712@gmail.com</b></div></a>
+        <a class="ccard" href="tel:+918056354804"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div><div><small>Phone</small><b>+91 80563 54804</b></div></a>
+        <a class="ccard" href="https://www.linkedin.com/in/james-vasanth-s-184162317" target="_blank" rel="noopener"><div class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></div><div><small>LinkedIn</small><b>james-vasanth-s-184162317</b></div></a>
+        <a class="ccard" href="https://github.com/JamesVasanth1712" target="_blank" rel="noopener"><div class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg></div><div><small>GitHub</small><b>JamesVasanth1712</b></div></a>
+        <div class="ccard"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><small>Location</small><b>Chennai · Dindigul, Tamil Nadu</b></div></div>
+      </div>
+      <form class="reveal" id="cform">
+        <div class="row2"><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Your email" required></div>
+        <input name="subject" placeholder="Subject (e.g. Data Analyst opportunity)">
+        <textarea name="message" placeholder="Your message" required></textarea>
+        <button class="btn" type="submit">Send Message ✉</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> James Vasanth S · Data Analyst</span><span class="mono">built with data &amp; ☕</span></div></footer>
+<a href="#home" class="to-top" id="toTop" aria-label="Back to top">↑</a>
+
+<script>
+// orbit skills
+const inner=[["python","Python"],["sql","SQL"],["powerbi","Power BI"],["excel","Excel"],["pandas","Pandas"],["tableau","Tableau"]];
+const outer=[["numpy","NumPy"],["mysql","MySQL"],["snowflake","Snowflake"],["azure","Azure"],["aws","AWS"],["grafana","Grafana"],["kibana","Kibana"],["googleanalytics","Google Analytics"],["zoho","Zoho Analytics"],["oracle","Oracle SQL"],["jupyter","Jupyter"]];
+function place(id,list,r){
+  const el=document.getElementById(id), d=getComputedStyle(el).getPropertyValue('--d');
+  list.forEach(([f,n],i)=>{
+    const node=document.createElement('div');node.className='node';
+    node.style.setProperty('--a',(360/list.length*i)+'deg');node.style.setProperty('--r',r);
+    node.innerHTML=`<div class="chip" style="--d:${d}"><img src="assets/icons/${f}.svg" alt="${n}" loading="lazy"><span class="tip">${n}</span></div>`;
+    el.appendChild(node);
+  });
+}
+function sizeOrbit(){
+  const s=document.getElementById('orbit').offsetWidth;
+  document.querySelectorAll('#inner .node').forEach(n=>n.style.setProperty('--r',s*.31+'px'));
+  document.querySelectorAll('#outer .node').forEach(n=>n.style.setProperty('--r',s*.48+'px'));
+}
+place('inner',inner,'0px');place('outer',outer,'0px');sizeOrbit();addEventListener('resize',sizeOrbit);
+
+// typing roles
+const roles=["Data Analyst","Business Intelligence Analyst","AI Data Engineer","Power BI Developer","RAG & GenAI Evaluator"];
+let ri=0,ci=0,del=false;const typed=document.getElementById('typed');
+(function type(){const w=roles[ri];typed.textContent=w.slice(0,ci);
+  if(!del&&ci<w.length){ci++;setTimeout(type,75)}else if(!del){del=true;setTimeout(type,1600)}
+  else if(ci>0){ci--;setTimeout(type,35)}else{del=false;ri=(ri+1)%roles.length;setTimeout(type,300)}})();
+
+// waveform + dots in project art
+const wave=document.getElementById('wave');
+for(let i=0;i<64;i++){const h=8+Math.abs(Math.sin(i*.45)*Math.cos(i*.13))*60+Math.random()*10;
+  wave.insertAdjacentHTML('beforeend',`<rect x="${20+i*5.7}" y="${88-h/2}" width="3.4" height="${h}" rx="1.7" opacity="${.45+.55*Math.random()}"><animate attributeName="height" values="${h};${h*.4};${h}" dur="${1+Math.random()}s" repeatCount="indefinite"/><animate attributeName="y" values="${88-h/2};${88-h*.2};${88-h/2}" dur="${1+Math.random()}s" repeatCount="indefinite"/></rect>`)}
+const dots=document.getElementById('dots');
+[[120,70],[280,95],[170,50],[240,60],[150,110],[300,70],[210,120],[90,95],[320,105]].forEach(([x,y],i)=>dots.insertAdjacentHTML('beforeend',`<circle cx="${x}" cy="${y}" r="3.5" fill="#38bdf8"><animate attributeName="opacity" values="1;.2;1" dur="${1.5+i*.2}s" repeatCount="indefinite"/></circle>`));
+
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(c=>{const t=+c.dataset.count,s=c.dataset.suffix||'';let n=0;const st=Math.max(1,Math.ceil(t/40));
+    const iv=setInterval(()=>{n=Math.min(t,n+st);c.textContent=n+s;if(n>=t)clearInterval(iv)},30)});io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// nav
+const nav=document.getElementById('nav'),toTop=document.getElementById('toTop'),links=document.getElementById('links');
+const secs=[...document.querySelectorAll('section[id]')];
+addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('scrolled',y>30);toTop.classList.toggle('show',y>600);
+  let cur='';secs.forEach(s=>{if(y>=s.offsetTop-160)cur=s.id});
+  links.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur))});
+document.getElementById('burger').onclick=()=>links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+
+// card spotlight
+document.querySelectorAll('.svc').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();
+  c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+
+// contact form -> mail app
+document.getElementById('cform').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+  const body=`Hi James,\n\n${f.get('message')}\n\n— ${f.get('name')} (${f.get('email')})`;
+  location.href=`mailto:jamesvasanth1712@gmail.com?subject=${encodeURIComponent(f.get('subject')||'Portfolio enquiry')}&body=${encodeURIComponent(body)}`};
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
