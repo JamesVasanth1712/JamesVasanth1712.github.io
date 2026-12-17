@@ -96,9 +96,7 @@ nav.scrolled{background:rgba(5,7,15,.78);backdrop-filter:blur(14px);border-botto
 /* banner */
 .banner{margin-top:30px;border-radius:24px;overflow:hidden;position:relative;min-height:230px;display:grid;place-items:center;text-align:center;border:1px solid var(--line);background:linear-gradient(110deg,#1b0f2e 0%,#0f2236 50%,#0b3b3a 100%)}
 .banner .charts{position:absolute;inset:0;width:100%;height:100%;opacity:.55;filter:blur(.6px)}
-.live-tag{position:absolute;top:14px;right:18px;z-index:2;font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.15em;color:#fca5a5;display:flex;align-items:center;gap:7px;padding:3px 10px;border-radius:999px;background:rgba(5,7,15,.55);border:1px solid rgba(248,113,113,.35)}
-.live-tag i{width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444;animation:pulse 1.2s infinite}
-.banner::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(5,7,15,.55) 0%,transparent 65%)}
+.banner::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(5,7,15,.38) 0%,transparent 60%)}
 .banner .bt{z-index:1}
 .banner .bt{position:relative}
 .banner h3{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;color:#fff;letter-spacing:.01em;text-shadow:0 4px 30px rgba(0,0,0,.6)}
@@ -274,7 +272,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
 <div class="wrap">
   <div class="banner reveal">
-<svg class="charts" id="live" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span class="live-tag"><i></i>LIVE</span>
+<svg class="charts" id="live" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
     <div class="bt"><h3>James Vasanth S</h3><p>Data Analyst · Business Intelligence · AI Data</p></div>
   </div>
 
@@ -612,9 +610,10 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   el('line',{x1:36,y1:BASE,x2:245,y2:BASE,stroke:'#94a3b8','stroke-opacity':.35});
 
   // line + area chart
-  lab(268,68,'Sales Trend · Live','#67e8f9');
-  const NL=14, lx=i=>268+i*15, lv=[], lt=[], lv2=[], lt2=[];
-  for(let i=0;i<NL;i++){const v=.25+.5*i/NL+R()*.2;lv.push(v);lt.push(v);lv2.push(v*.7);lt2.push(v*.7)}
+  lab(268,40,'Sales Trend','#67e8f9');
+  const NL=28, LX0=268, LX1=830, LB=230, LT=34, lx=i=>LX0+i*(LX1-LX0)/(NL-1), lv=[], lt=[], lv2=[], lt2=[], ln=[], ln2=[];
+  const base=i=>.06+.86*Math.pow(i/(NL-1),1.15), base2=i=>.03+.62*Math.pow(i/(NL-1),1.3);
+  for(let i=0;i<NL;i++){ln.push((R()-.5)*.12);ln2.push((R()-.5)*.1);lv.push(0);lv2.push(0);lt.push(base(i)+ln[i]);lt2.push(base2(i)+ln2[i])}
   const area=el('polygon',{fill:'url(#la)'});
   const line2=el('polyline',{fill:'none',stroke:'#34d399','stroke-width':1.6,'stroke-opacity':.7,'stroke-dasharray':'5 4'});
   const line=el('polyline',{fill:'none',stroke:'#22d3ee','stroke-width':2.4,'stroke-linejoin':'round'});
@@ -638,8 +637,8 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   // new data every tick, smooth easing every frame
   function tick(){
     bt.shift(); bt.push(Math.min(1,Math.max(.25,bt[bt.length-1]+(R()-.45)*.35))); bv.shift(); bv.push(0);
-    lt.shift(); lt.push(Math.min(.95,Math.max(.1,lt[lt.length-1]+(R()-.45)*.25))); lv.shift(); lv.push(lv[lv.length-1]);
-    lt2.shift(); lt2.push(Math.min(.8,Math.max(.05,lt2[lt2.length-1]+(R()-.5)*.2))); lv2.shift(); lv2.push(lv2[lv2.length-1]);
+    ln.shift(); ln.push((R()-.5)*.12); ln2.shift(); ln2.push((R()-.5)*.1);
+    for(let i=0;i<NL;i++){lt[i]=Math.min(.97,Math.max(.02,base(i)+ln[i]));lt2[i]=Math.min(.9,Math.max(.01,base2(i)+ln2[i]))}
     let a=.3+R()*.25,b=.2+R()*.2; dt[0]=a;dt[1]=b;dt[2]=1-a-b;
     const w=[...Array(NR)].map(()=>.35+R()*.65).sort((x,y)=>y-x); w.forEach((v,i)=>rt[i]=v);
     dots.forEach(d=>{d.tx=(R()-.5)*8;d.ty=(R()-.5)*8});
@@ -648,10 +647,11 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   function frame(){
     for(let i=0;i<NB;i++){bv[i]=ease(bv[i],bt[i]);const h=bv[i]*H;bars[i].setAttribute('y',BASE-h);bars[i].setAttribute('height',h)}
     const pts=[],pts2=[];
-    for(let i=0;i<NL;i++){lv[i]=ease(lv[i],lt[i]);lv2[i]=ease(lv2[i],lt2[i]);pts.push(lx(i)+','+(BASE-lv[i]*H).toFixed(1));pts2.push(lx(i)+','+(BASE-lv2[i]*H).toFixed(1))}
+    const LH=LB-LT;
+    for(let i=0;i<NL;i++){lv[i]=ease(lv[i],lt[i],.06);lv2[i]=ease(lv2[i],lt2[i],.06);pts.push(lx(i).toFixed(1)+','+(LB-lv[i]*LH).toFixed(1));pts2.push(lx(i).toFixed(1)+','+(LB-lv2[i]*LH).toFixed(1))}
     line.setAttribute('points',pts.join(' '));line2.setAttribute('points',pts2.join(' '));
-    area.setAttribute('points',lx(0)+','+BASE+' '+pts.join(' ')+' '+lx(NL-1)+','+BASE);
-    const hy=BASE-lv[NL-1]*H; head.setAttribute('cx',lx(NL-1));head.setAttribute('cy',hy);ring.setAttribute('cx',lx(NL-1));ring.setAttribute('cy',hy);
+    area.setAttribute('points',lx(0)+','+LB+' '+pts.join(' ')+' '+lx(NL-1)+','+LB);
+    const hy=LB-lv[NL-1]*LH; head.setAttribute('cx',lx(NL-1));head.setAttribute('cy',hy);ring.setAttribute('cx',lx(NL-1));ring.setAttribute('cy',hy);
     const t=(performance.now()/1000)%1.4/1.4; ring.setAttribute('r',4+t*10); ring.setAttribute('stroke-opacity',1-t);
     let off=0; for(let i=0;i<3;i++){dv[i]=ease(dv[i],dt[i],.05);segs[i].setAttribute('stroke-dasharray',`${Math.max(0,dv[i]*C-3)} ${C}`);segs[i].setAttribute('stroke-dashoffset',-off*C);off+=dv[i]}
     dtext.textContent=Math.round(dv[0]*100)+'%';
@@ -659,7 +659,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
     dots.forEach(d=>{d.e.setAttribute('cx',d.x+(d.cx=ease(d.cx||0,d.tx,.04)));d.e.setAttribute('cy',d.y+(d.cy=ease(d.cy||0,d.ty,.04)))});
     requestAnimationFrame(frame);
   }
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){bt.forEach((v,i)=>bv[i]=v);rt.forEach((v,i)=>rv[i]=v);frame();return}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){bt.forEach((v,i)=>bv[i]=v);rt.forEach((v,i)=>rv[i]=v);lt.forEach((v,i)=>lv[i]=v);lt2.forEach((v,i)=>lv2[i]=v);frame();return}
   frame(); setInterval(tick,1300);
 })();
 
