@@ -16,7 +16,7 @@
 
 ## 👋 About
 
-I'm an **Assistant Engineer at IITM Pravartak Technologies Foundation, Chennai**, working on government and enterprise data analytics and AI projects. I turn raw data into dashboards, insights and decisions using **Python, SQL, Power BI, Tableau, ETL and RAG**.
+I'm an **Assistant Engineer at IIT Madras Pravartak Technologies Foundation, Chennai**, working on government and enterprise data analytics and AI projects. I turn raw data into dashboards, insights and decisions using **Python, SQL, Power BI, Tableau, ETL and RAG**.
 
 This repository holds the source code of my personal portfolio website.
 
@@ -36,7 +36,7 @@ This repository holds the source code of my personal portfolio website.
 
 | Role | Company | Period |
 |---|---|---|
-| Assistant Engineer – Data Analytics Projects | IITM Pravartak Technologies Foundation, Chennai | Sep 2025 – Present |
+| Assistant Engineer – Data Analytics Projects | IIT Madras Pravartak Technologies Foundation, Chennai | Sep 2025 – Present |
 | Junior Data Analyst Intern | Zudio · Trent Limited, Chennai | Nov 2024 – Dec 2024 |
 | Data Analyst Intern | Afame Technologies, Chennai | Oct 2024 – Nov 2024 |
 
